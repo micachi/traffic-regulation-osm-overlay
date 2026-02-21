@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>JARTIC 交通規制 OSM オーバーレイ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="header">
+      <p class="eyebrow">JARTIC Open Data</p>
+      <h1>交通規制情報を OSM に重ねる</h1>
+      <p class="lead">
+        事前変換済みの GeoJSON（typeD）を読み込み、OpenStreetMap 上で規制線を表示します。
+      </p>
+    </header>
+
+    <section class="control-panel">
+      <div class="control-group">
+        <label for="prefecture-select">都道府県データ</label>
+        <select id="prefecture-select"></select>
+      </div>
+
+      <div class="control-group narrow">
+        <label for="max-features">変換時上限（件）</label>
+        <input id="max-features" type="text" value="-" readonly>
+      </div>
+
+      <div class="control-actions">
+        <button id="reload-manifest" type="button">変換済み一覧を更新</button>
+        <button id="load-overlay" type="button" class="primary">GeoJSONを地図へ重ねる</button>
+        <button id="map-fullscreen-toggle" type="button">地図を全画面</button>
+      </div>
+    </section>
+
+    <section id="status" class="status" aria-live="polite"></section>
+
+    <section class="type-panel">
+      <div class="type-panel-head">
+        <p>規制種別の表示</p>
+        <div class="type-panel-actions">
+          <button id="type-panel-toggle" type="button">折り畳み</button>
+          <button id="types-all-on" type="button">全ON</button>
+          <button id="types-all-off" type="button">全OFF</button>
+        </div>
+      </div>
+      <div id="type-panel-body">
+        <div id="type-filters"></div>
+      </div>
+    </section>
+
+    <section class="meta">
+      <div id="meta-title" class="meta-item"></div>
+      <div id="meta-release" class="meta-item"></div>
+      <div id="meta-target-month" class="meta-item"></div>
+      <div id="meta-count" class="meta-item"></div>
+    </section>
+
+    <main id="map" aria-label="地図"></main>
+
+    <footer class="footer">
+      <p>データ出典: <a href="https://www.jartic.or.jp/service/opendata/" target="_blank" rel="noopener noreferrer">JARTIC オープンデータ</a></p>
+      <p>利用規約を確認し、用途に応じて遵守してください。</p>
+    </footer>
+  </div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script src="/app.js"></script>
+</body>
+</html>
